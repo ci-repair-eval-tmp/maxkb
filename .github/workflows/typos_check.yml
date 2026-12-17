@@ -1,6 +1,4 @@
 name: Typos Check
-on: push
-
 jobs:
   run:
     name: Spell Check with Typos
@@ -11,15 +9,10 @@ jobs:
       with:
         ref: ${{ github.ref_name }}
     - name: Create config file
-      run: |
-        cat <<EOF > typo-check-config.toml
-        [files]
-        extend-exclude = [
-          "**/*_svg",
-          "**/migrations/**"
-        ]
-        EOF
+      run: "cat <<EOF > typo-check-config.toml\n[files]\nextend-exclude = [\n  \"\
+        **/*_svg\",\n  \"**/migrations/**\"\n]\nEOF\n"
     - name: Check spelling
       uses: crate-ci/typos@master
       with:
         config: ./typo-check-config.toml
+'on': push
