@@ -230,6 +230,8 @@ class CustomEdgeModel2 extends BezierEdgeModel {
   }
   setAttributes(): void {
     super.setAttributes()
+    // LogicFlow's public model property keeps its upstream spelling.
+    // typos:ignore-next-line
     this.isHitable = true
     this.zIndex = 0
   }
