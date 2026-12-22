@@ -1,0 +1,9 @@
+[files]
+extend-exclude = [
+  "**/*_svg",
+  "**/migrations/**"
+]
+
+[default.extend-words]
+# LogicFlow's model API uses this spelling.
+hitable = "hitable"
