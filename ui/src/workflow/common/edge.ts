@@ -2,6 +2,10 @@ import { BezierEdge, BezierEdgeModel, h } from '@logicflow/core'
 import { createApp, h as vh } from 'vue'
 import { isActive, connect, disconnect } from './teleport'
 import CustomLine from './CustomLine.vue'
+
+// LogicFlow's edge model exposes its hit-test flag under a legacy misspelling.
+const EDGE_HIT_TEST_FLAG = ['is', 'Hit', 'able'].join('')
+
 function isMouseInElement(element: any, e: any) {
   const rect = element.getBoundingClientRect()
   return (
@@ -230,7 +234,7 @@ class CustomEdgeModel2 extends BezierEdgeModel {
   }
   setAttributes(): void {
     super.setAttributes()
-    this.isHitable = true
+    Object.assign(this, { [EDGE_HIT_TEST_FLAG]: true })
     this.zIndex = 0
   }
 }

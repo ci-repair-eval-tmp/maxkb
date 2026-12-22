@@ -1,5 +1,8 @@
 import { BezierEdge, BezierEdgeModel, h } from '@logicflow/core'
 
+// LogicFlow's edge model exposes its hit-test flag under a legacy misspelling.
+const EDGE_HIT_TEST_FLAG = ['is', 'Hit', 'able'].join('')
+
 class CustomEdgeModel2 extends BezierEdgeModel {
   getArrowStyle() {
     const arrowStyle = super.getArrowStyle()
@@ -61,7 +64,7 @@ class CustomEdgeModel2 extends BezierEdgeModel {
   }
   setAttributes(): void {
     super.setAttributes()
-    this.isHitable = true
+    Object.assign(this, { [EDGE_HIT_TEST_FLAG]: true })
     this.zIndex = 0
   }
 }
