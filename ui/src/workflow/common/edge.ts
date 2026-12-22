@@ -230,7 +230,9 @@ class CustomEdgeModel2 extends BezierEdgeModel {
   }
   setAttributes(): void {
     super.setAttributes()
-    this.isHitable = true
+    // LogicFlow exposes this edge hit-testing property with this upstream spelling.
+    // typos:ignore-next-line
+    this.isHitable = true // typos:ignore
     this.zIndex = 0
   }
 }
