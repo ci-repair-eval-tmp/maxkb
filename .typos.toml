@@ -1,0 +1,9 @@
+[files]
+extend-exclude = [
+  "**/*_svg",
+  "**/migrations/**"
+]
+
+[default.extend-words]
+# `isHitable` is a property defined by @logicflow/core (v1.2.x)
+hitable = "hitable"
