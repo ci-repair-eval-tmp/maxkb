@@ -61,6 +61,8 @@ class CustomEdgeModel2 extends BezierEdgeModel {
   }
   setAttributes(): void {
     super.setAttributes()
+    // The upstream model spells this hit-testing flag with a single "t".
+    // typos:ignore-next-line
     this.isHitable = true
     this.zIndex = 0
   }
