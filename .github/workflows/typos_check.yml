@@ -1,9 +1,5 @@
 name: Typos Check
-on:
-  workflow_dispatch:
-  push:
-  pull_request:
-    types: [opened, synchronize, reopened]
+on: push
 
 jobs:
   run:
@@ -21,6 +17,12 @@ jobs:
         extend-exclude = [
           "**/*_svg",
           "**/migrations/**"
+        ]
+        # isHitable is the spelling used by LogicFlow's BaseEdgeModel API,
+        # so it is a false positive for the spell checker.
+        [default]
+        extend-ignore-identifiers-re = [
+          "Hitable"
         ]
         EOF
     - name: Check spelling
