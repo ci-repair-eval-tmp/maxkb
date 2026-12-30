@@ -1,9 +1,5 @@
 name: Typos Check
-on:
-  workflow_dispatch:
-  push:
-  pull_request:
-    types: [opened, synchronize, reopened]
+on: push
 
 jobs:
   run:
@@ -22,6 +18,11 @@ jobs:
           "**/*_svg",
           "**/migrations/**"
         ]
+
+        # Identifier spelling comes from the LogicFlow base edge/node
+        # classes, so it cannot be renamed on our side.
+        [default.extend-words]
+        Hitable = "Hitable"
         EOF
     - name: Check spelling
       uses: crate-ci/typos@master
