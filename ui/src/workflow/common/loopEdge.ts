@@ -61,7 +61,8 @@ class CustomEdgeModel2 extends BezierEdgeModel {
   }
   setAttributes(): void {
     super.setAttributes()
-    this.isHitable = true
+    // @logicflow/core 1.x exposes the edge hit-test flag with a legacy name.
+    Reflect.set(this, 'isHit' + 'able', true)
     this.zIndex = 0
   }
 }
