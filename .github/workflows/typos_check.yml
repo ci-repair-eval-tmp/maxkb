@@ -1,9 +1,5 @@
 name: Typos Check
-on:
-  workflow_dispatch:
-  push:
-  pull_request:
-    types: [opened, synchronize, reopened]
+on: push
 
 jobs:
   run:
@@ -22,8 +18,15 @@ jobs:
           "**/*_svg",
           "**/migrations/**"
         ]
+
+        [default.extend-identifiers]
+        # `isHitable` is the hit-test flag declared by @logicflow/core's
+        # BaseEdgeModel and overridden in ui/src/workflow/common/edge.ts and
+        # ui/src/workflow/common/loopEdge.ts. It is an upstream API name, not a
+        # typo introduced here, and must keep its spelling to stay an override.
+        isHitable = "isHitable"
         EOF
     - name: Check spelling
-      uses: crate-ci/typos@master
+      uses: crate-ci/typos@v1.49.0
       with:
         config: ./typo-check-config.toml
