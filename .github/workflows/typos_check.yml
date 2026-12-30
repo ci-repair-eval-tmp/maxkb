@@ -1,9 +1,5 @@
 name: Typos Check
-on:
-  workflow_dispatch:
-  push:
-  pull_request:
-    types: [opened, synchronize, reopened]
+on: push
 
 jobs:
   run:
@@ -22,6 +18,14 @@ jobs:
           "**/*_svg",
           "**/migrations/**"
         ]
+
+        [default]
+        # isHitable is a LogicFlow model API property (hit-testable flag),
+        # not a misspelling, so it is allowed here.
+        extend-identifiers = ["Hitable", "isHitable"]
+
+        [default.extend-words]
+        Hitable = "Hitable"
         EOF
     - name: Check spelling
       uses: crate-ci/typos@master
