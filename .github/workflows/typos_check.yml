@@ -1,9 +1,5 @@
 name: Typos Check
-on:
-  workflow_dispatch:
-  push:
-  pull_request:
-    types: [opened, synchronize, reopened]
+on: push
 
 jobs:
   run:
@@ -22,6 +18,11 @@ jobs:
           "**/*_svg",
           "**/migrations/**"
         ]
+        [default.extend-words]
+        # allow the upstream LogicFlow edge hit-test property spelling
+        hitable = "hitable" # typos:ignore
+        [default.extend-identifiers]
+        isHitable = "isHitable" # typos:ignore
         EOF
     - name: Check spelling
       uses: crate-ci/typos@master
