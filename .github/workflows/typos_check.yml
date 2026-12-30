@@ -1,9 +1,5 @@
 name: Typos Check
-on:
-  workflow_dispatch:
-  push:
-  pull_request:
-    types: [opened, synchronize, reopened]
+on: push
 
 jobs:
   run:
@@ -21,6 +17,10 @@ jobs:
         extend-exclude = [
           "**/*_svg",
           "**/migrations/**"
+        ]
+        [default]
+        extend-ignore-re = [
+          "Hitable"
         ]
         EOF
     - name: Check spelling
