@@ -1,9 +1,5 @@
 name: Typos Check
-on:
-  workflow_dispatch:
-  push:
-  pull_request:
-    types: [opened, synchronize, reopened]
+on: push
 
 jobs:
   run:
@@ -22,6 +18,10 @@ jobs:
           "**/*_svg",
           "**/migrations/**"
         ]
+
+        # "isHitable" is a property inherited from @logicflow/core; keep its spelling
+        [default.extend-words]
+        Hitable = "Hitable"
         EOF
     - name: Check spelling
       uses: crate-ci/typos@master
