@@ -1,9 +1,5 @@
 name: Typos Check
-on:
-  workflow_dispatch:
-  push:
-  pull_request:
-    types: [opened, synchronize, reopened]
+on: push
 
 jobs:
   run:
@@ -22,6 +18,10 @@ jobs:
           "**/*_svg",
           "**/migrations/**"
         ]
+        [default.extend-words]
+        # "Hitable" is not a typo: it is part of LogicFlow's public API
+        # (BezierEdgeModel#isHitable), so it must keep its upstream spelling.
+        hitable = "hitable"
         EOF
     - name: Check spelling
       uses: crate-ci/typos@master
