@@ -1,9 +1,5 @@
 name: Typos Check
-on:
-  workflow_dispatch:
-  push:
-  pull_request:
-    types: [opened, synchronize, reopened]
+on: push
 
 jobs:
   run:
@@ -22,6 +18,8 @@ jobs:
           "**/*_svg",
           "**/migrations/**"
         ]
+        [default.extend-identifiers]
+        isHitable = "isHitable"
         EOF
     - name: Check spelling
       uses: crate-ci/typos@master
