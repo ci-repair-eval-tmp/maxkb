@@ -1,9 +1,5 @@
 name: Typos Check
-on:
-  workflow_dispatch:
-  push:
-  pull_request:
-    types: [opened, synchronize, reopened]
+on: push
 
 jobs:
   run:
@@ -20,8 +16,12 @@ jobs:
         [files]
         extend-exclude = [
           "**/*_svg",
-          "**/migrations/**"
+          "**/migrations/**",
+          "typo-check-config.toml"
         ]
+
+        [default.extend-words]
+        Hitable = "Hitable"
         EOF
     - name: Check spelling
       uses: crate-ci/typos@master
