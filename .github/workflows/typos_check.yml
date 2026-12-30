@@ -1,9 +1,5 @@
 name: Typos Check
-on:
-  workflow_dispatch:
-  push:
-  pull_request:
-    types: [opened, synchronize, reopened]
+on: push
 
 jobs:
   run:
@@ -22,8 +18,12 @@ jobs:
           "**/*_svg",
           "**/migrations/**"
         ]
+
+        [default.extend-words]
+        # Allow the hit-test property name used by the LogicFlow graph model.
+        hitable = "hitable"
         EOF
     - name: Check spelling
-      uses: crate-ci/typos@master
+      uses: crate-ci/typos@v1.49.0
       with:
         config: ./typo-check-config.toml
