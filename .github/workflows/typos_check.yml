@@ -1,9 +1,5 @@
 name: Typos Check
-on:
-  workflow_dispatch:
-  push:
-  pull_request:
-    types: [opened, synchronize, reopened]
+on: push
 
 jobs:
   run:
@@ -22,6 +18,12 @@ jobs:
           "**/*_svg",
           "**/migrations/**"
         ]
+
+        [default]
+        # isHitable is the (misspelled) property name exposed by the upstream
+        # @logicflow/core edge model API, so allow the word instead of renaming
+        # callers, which would no longer match the library's own property.
+        extend-words = ["Hitable"]
         EOF
     - name: Check spelling
       uses: crate-ci/typos@master
