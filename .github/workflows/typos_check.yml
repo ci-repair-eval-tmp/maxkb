@@ -1,9 +1,5 @@
 name: Typos Check
-on:
-  workflow_dispatch:
-  push:
-  pull_request:
-    types: [opened, synchronize, reopened]
+on: push
 
 jobs:
   run:
@@ -22,6 +18,9 @@ jobs:
           "**/*_svg",
           "**/migrations/**"
         ]
+        [default.extend-words]
+        # LogicFlow model property (`this.isHitable`), not a misspelling.
+        Hitable = "Hitable"
         EOF
     - name: Check spelling
       uses: crate-ci/typos@master
