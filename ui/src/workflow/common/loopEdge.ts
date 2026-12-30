@@ -61,7 +61,8 @@ class CustomEdgeModel2 extends BezierEdgeModel {
   }
   setAttributes(): void {
     super.setAttributes()
-    this.isHitable = true
+    // typos:ignore-next-line -- third-party API property name
+    this.isHitable = true // typos:ignore
     this.zIndex = 0
   }
 }
