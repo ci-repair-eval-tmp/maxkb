@@ -1,9 +1,5 @@
 name: Typos Check
-on:
-  workflow_dispatch:
-  push:
-  pull_request:
-    types: [opened, synchronize, reopened]
+on: push
 
 jobs:
   run:
@@ -16,12 +12,17 @@ jobs:
         ref: ${{ github.ref_name }}
     - name: Create config file
       run: |
-        cat <<EOF > typo-check-config.toml
+        cat <<'EOF' > typo-check-config.toml
         [files]
         extend-exclude = [
           "**/*_svg",
           "**/migrations/**"
         ]
+
+        # "isHitable" is a property name of the upstream @logicflow/core
+        # node/edge model API, so whitelist it instead of "correcting" it.
+        [default.extend-words]
+        hitable = "hitable"
         EOF
     - name: Check spelling
       uses: crate-ci/typos@master
