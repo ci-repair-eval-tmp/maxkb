@@ -1,9 +1,5 @@
 name: Typos Check
-on:
-  workflow_dispatch:
-  push:
-  pull_request:
-    types: [opened, synchronize, reopened]
+on: push
 
 jobs:
   run:
@@ -16,14 +12,23 @@ jobs:
         ref: ${{ github.ref_name }}
     - name: Create config file
       run: |
-        cat <<EOF > typo-check-config.toml
+        cat <<'EOF' > typo-check-config.toml
         [files]
         extend-exclude = [
           "**/*_svg",
           "**/migrations/**"
         ]
+
+        [default]
+        # `isHitable` is the hit-test flag name exported by the third-party
+        # @logicflow/core model API and is assigned on BezierEdgeModel subclasses
+        # in ui/src/workflow/common/{edge,loopEdge}.ts. It is not our identifier
+        # to rename, so allow-list it explicitly instead of failing the check.
+        extend-ignore-identifiers-re = [
+          "(?i)^isHitable$"
+        ]
         EOF
     - name: Check spelling
-      uses: crate-ci/typos@master
+      uses: crate-ci/typos@v1.49.0
       with:
         config: ./typo-check-config.toml
