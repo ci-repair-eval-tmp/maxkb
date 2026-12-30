@@ -1,9 +1,5 @@
 name: Typos Check
-on:
-  workflow_dispatch:
-  push:
-  pull_request:
-    types: [opened, synchronize, reopened]
+on: push
 
 jobs:
   run:
@@ -22,8 +18,15 @@ jobs:
           "**/*_svg",
           "**/migrations/**"
         ]
+        [default.extend-identifiers]
+        # `isHitable` is the public edge-model property exported by
+        # @logicflow/core (used in ui/src/workflow/common/edge.ts and
+        # ui/src/workflow/common/loopEdge.ts). Keep the dependency's spelling
+        # instead of "correcting" a third-party API name, which would silently
+        # stop LogicFlow from reading the property.
+        isHitable = "isHitable"
         EOF
     - name: Check spelling
-      uses: crate-ci/typos@master
+      uses: crate-ci/typos@v1.49.0
       with:
         config: ./typo-check-config.toml
