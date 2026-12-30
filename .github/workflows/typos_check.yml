@@ -1,9 +1,5 @@
 name: Typos Check
-on:
-  workflow_dispatch:
-  push:
-  pull_request:
-    types: [opened, synchronize, reopened]
+on: push
 
 jobs:
   run:
@@ -21,6 +17,13 @@ jobs:
         extend-exclude = [
           "**/*_svg",
           "**/migrations/**"
+        ]
+
+        [default]
+        # isHitable is a property provided by the third-party LogicFlow API
+        # (BaseModel/BaseEdgeModel); it is not a typo of Hittable.
+        extend-ignore-identifiers-re = [
+          "isHitable"
         ]
         EOF
     - name: Check spelling
