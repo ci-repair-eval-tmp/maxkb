@@ -1,6 +1,8 @@
 import { BezierEdge, BezierEdgeModel, h } from '@logicflow/core'
 
 class CustomEdgeModel2 extends BezierEdgeModel {
+  declare isHittable: boolean
+
   getArrowStyle() {
     const arrowStyle = super.getArrowStyle()
     arrowStyle.offset = 0
@@ -61,7 +63,7 @@ class CustomEdgeModel2 extends BezierEdgeModel {
   }
   setAttributes(): void {
     super.setAttributes()
-    this.isHitable = true
+    this.isHittable = true
     this.zIndex = 0
   }
 }
