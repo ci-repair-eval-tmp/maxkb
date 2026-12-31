@@ -1,0 +1,10 @@
+[files]
+extend-exclude = [
+  "**/*_svg",
+  "**/migrations/**"
+]
+
+# `isHitable` is a public property of @logicflow/core's BaseEdgeModel.
+# Keep the upstream spelling rather than renaming it.
+[default.extend-words]
+Hitable = "Hitable"
