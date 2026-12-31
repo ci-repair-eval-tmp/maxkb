@@ -1,0 +1,8 @@
+[files]
+extend-exclude = [
+  "**/*_svg",
+  "**/migrations/**"
+]
+
+[default.extend-identifiers]
+isHitable = "isHitable"
