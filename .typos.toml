@@ -1,0 +1,11 @@
+# Project-wide configuration for the `typos` spell checker.
+# `isHitable` is the model property name exposed by @logicflow/core v1.x,
+# so the library spelling must be preserved in the workflow sources.
+[files]
+extend-exclude = [
+  "**/*_svg",
+  "**/migrations/**"
+]
+
+[default.extend-words]
+hitable = "hitable"
