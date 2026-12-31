@@ -1,0 +1,9 @@
+[files]
+extend-exclude = [
+  "**/*_svg",
+  "**/migrations/**"
+]
+
+# LogicFlow's edge model uses this upstream identifier for hit testing.
+[default.extend-identifiers]
+isHitable = "isHitable"
